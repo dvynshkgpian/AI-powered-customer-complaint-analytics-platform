@@ -14,7 +14,7 @@ import pandas as pd
 warnings.filterwarnings('ignore')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUB = os.path.dirname(HERE)
-KIT = os.path.dirname(SUB)
+KIT = SUB if os.path.isdir(os.path.join(SUB, 'data')) else os.path.dirname(SUB)
 sys.path.insert(0, SUB)
 import features as F  # noqa: E402
 from model import fit_predict  # noqa: E402
